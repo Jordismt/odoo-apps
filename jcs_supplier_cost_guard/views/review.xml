@@ -1,0 +1,22 @@
+<odoo>
+    <record id="review_form" model="ir.ui.view">
+        <field name="name">jcs.cost.review.form</field>
+        <field name="model">jcs.cost.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <group><field name="order_id" force_save="1"/><field name="reason" placeholder="Explain the cost decision"/></group>
+                <footer>
+                    <button string="Approve" name="action_approve" type="object" class="btn-primary"/>
+                    <button string="Reject" name="action_reject" type="object" class="btn-danger"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="review_action" model="ir.actions.act_window">
+        <field name="name">Review purchase costs</field>
+        <field name="res_model">jcs.cost.review</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

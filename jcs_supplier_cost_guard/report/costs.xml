@@ -1,0 +1,56 @@
+<odoo>
+    <record id="export_xlsx" model="ir.actions.server">
+        <field name="name">Cost history · Excel</field>
+        <field name="model_id" ref="model_jcs_cost_history"/>
+        <field name="binding_model_id" ref="model_jcs_cost_history"/>
+        <field name="group_ids" eval="[Command.link(ref('purchase.group_purchase_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cost_export('xlsx')</field>
+    </record>
+    <record id="export_csv" model="ir.actions.server">
+        <field name="name">Cost history · CSV</field>
+        <field name="model_id" ref="model_jcs_cost_history"/>
+        <field name="binding_model_id" ref="model_jcs_cost_history"/>
+        <field name="group_ids" eval="[Command.link(ref('purchase.group_purchase_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cost_export('csv')</field>
+    </record>
+    <record id="print_costs" model="ir.actions.report">
+        <field name="name">Cost changes by product and supplier</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jcs_supplier_cost_guard.cost_report</field>
+        <field name="binding_model_id" ref="model_jcs_cost_history"/>
+        <field name="group_ids" eval="[Command.link(ref('purchase.group_purchase_user'))]"/>
+    </record>
+    <template id="cost_report">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <h2>Supplier Cost Guard</h2>
+                    <p>Net purchase costs by variant and supplier. Totals include current records with valid exchange rates only.</p>
+                    <t t-foreach="groups.items()" t-as="pair">
+                        <t t-set="rows" t-value="pair[1]"/>
+                        <h4><span t-out="pair[0][0].name"/> · <span t-out="pair[0][2].display_name"/> · <span t-out="pair[0][3].display_name"/></h4>
+                        <table class="table table-sm">
+                            <thead><tr><th>Order</th><th>Date</th><th>Quantity</th><th>Reference</th><th>Net price</th><th>Change (%)</th><th>Extra cost</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="r">
+                                    <td><span t-field="r.source"/></td><td><span t-field="r.date" t-options="{'widget': 'date'}"/></td>
+                                    <td><span t-field="r.quantity"/> <span t-field="r.unit_id"/></td>
+                                    <td><span t-field="r.reference_id"/></td>
+                                    <td><span t-field="r.price"/> <span t-field="r.currency_id"/></td>
+                                    <td><span t-if="r.status in ('stable', 'increase', 'decrease')" t-field="r.change"/></td>
+                                    <td><span t-field="r.extra"/></td><td><span t-field="r.status"/> · <span t-field="r.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-end"><strong>Estimated extra cost</strong>
+                            <span t-out="sum(r.company_extra for r in rows if r.state == 'current' and r.converted)" t-options="{'widget': 'monetary', 'display_currency': pair[0][1]}"/>
+                        </p>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

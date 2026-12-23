@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cost_history,Cost history,model_jcs_cost_history,purchase.group_purchase_user,1,0,0,0
+access_cost_rule,Read policies,model_jcs_cost_rule,purchase.group_purchase_user,1,0,0,0
+access_cost_rule_manager,Configure policies,model_jcs_cost_rule,purchase.group_purchase_manager,1,1,1,1
+access_cost_alert,Read alerts,model_jcs_cost_alert,purchase.group_purchase_user,1,0,0,0
+access_cost_decision,Read decisions,model_jcs_cost_decision,purchase.group_purchase_user,1,0,0,0
+access_cost_review,Review costs,model_jcs_cost_review,purchase.group_purchase_manager,1,1,1,1
+access_cost_compare,Compare purchases,model_jcs_cost_compare,purchase.group_purchase_user,1,1,1,1
+access_cost_result,Compare results,model_jcs_cost_result,purchase.group_purchase_user,1,1,1,1
+access_cost_export,Download costs,model_jcs_cost_export,purchase.group_purchase_user,1,1,1,1

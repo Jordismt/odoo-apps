@@ -1,0 +1,92 @@
+<odoo>
+    <record id="history_list" model="ir.ui.view">
+        <field name="name">jcs.cost.history.list</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state != 'current'">
+                <header>
+                    <button type="object" name="action_backfill" display="always" string="Reconstruct 100 orders" groups="purchase.group_purchase_manager"/>
+                </header>
+                <field name="date"/><field name="company_id" groups="base.group_multi_company"/>
+                <field name="source"/><field name="partner_id"/><field name="product_id"/>
+                <field name="quantity"/><field name="unit_id"/><field name="currency_id"/>
+                <field name="reference_id" optional="hide"/>
+                <field name="previous" invisible="status not in ['increase','decrease','stable','zero']"/>
+                <field name="price"/><field name="difference" optional="hide"/>
+                <field name="change" invisible="status not in ['increase','decrease','stable']"
+                       decoration-danger="change > 0" decoration-success="change &lt; 0"/>
+                <field name="extra"/><field name="status" widget="badge" decoration-danger="status == 'increase'" decoration-success="status == 'decrease'"/>
+                <field name="origin" optional="hide"/><field name="state" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="history_form" model="ir.ui.view">
+        <field name="name">jcs.cost.history.form</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <h1><field name="source"/></h1>
+                    <group>
+                        <group string="Purchase"><field name="company_id"/><field name="partner_id"/><field name="template_id"/><field name="product_id"/>
+                            <field name="category_id"/><field name="quantity"/><field name="unit_id"/><field name="discount"/><field name="taxes"/></group>
+                        <group string="Net comparison"><field name="currency_id"/><field name="status"/><field name="previous" invisible="status not in ['increase','decrease','stable','zero']"/>
+                            <field name="price"/><field name="difference" invisible="status not in ['increase','decrease','stable','zero']"/>
+                            <field name="change" invisible="status not in ['increase','decrease','stable']"/><field name="extra"/>
+                            <field name="company_currency_id"/><field name="rate_date"/><field name="converted"/>
+                            <field name="company_spend" invisible="not converted"/><field name="company_extra" invisible="not converted"/></group>
+                        <group string="Traceability"><field name="date"/><field name="order_id"/><field name="line_id"/><field name="reference_id"/><field name="reference_line_id"/></group>
+                        <group string="Record"><field name="origin"/><field name="state"/><field name="user_id"/><field name="create_date"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="history_search" model="ir.ui.view">
+        <field name="name">jcs.cost.history.search</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/><field name="partner_id"/><field name="category_id"/><field name="order_id"/><field name="company_id"/>
+                <filter name="current" string="Current" domain="[('state','=','current')]"/>
+                <separator/><filter name="up" string="Increases" domain="[('extra','>',0)]"/>
+                <filter name="down" string="Decreases" domain="[('status','=','decrease')]"/>
+                <separator/><filter name="date" string="Confirmation date" date="date"/>
+                <group>
+                    <filter name="supplier" string="Supplier" context="{'group_by':'partner_id'}"/>
+                    <filter name="variant" string="Variant" context="{'group_by':'product_id'}"/>
+                    <filter name="company" string="Company" context="{'group_by':'company_id'}"/>
+                    <filter name="month" string="Month" context="{'group_by':'date:month'}"/>
+                    <filter name="origin" string="Origin" context="{'group_by':'origin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="history_pivot" model="ir.ui.view">
+        <field name="name">jcs.cost.history.pivot</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="arch" type="xml">
+            <pivot><field name="product_id" type="row"/><field name="partner_id" type="col"/>
+                <field name="company_extra" type="measure"/><field name="company_spend" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="history_graph" model="ir.ui.view">
+        <field name="name">jcs.cost.history.graph</field>
+        <field name="model">jcs.cost.history</field>
+        <field name="arch" type="xml">
+            <graph type="bar"><field name="date" interval="month"/><field name="partner_id"/><field name="company_extra" type="measure"/></graph>
+        </field>
+    </record>
+    <record id="history_action" model="ir.actions.act_window">
+        <field name="name">Purchase cost history</field>
+        <field name="res_model">jcs.cost.history</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="analysis_action" model="ir.actions.act_window">
+        <field name="name">Increases by variant and supplier</field>
+        <field name="res_model">jcs.cost.history</field>
+        <field name="domain">[('company_id','=',allowed_company_ids[0]),('state','=','current'),('converted','=',True),('extra','&gt;',0)]</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+</odoo>

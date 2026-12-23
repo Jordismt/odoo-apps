@@ -1,0 +1,37 @@
+<odoo>
+    <record id="company_history" model="ir.rule">
+        <field name="name">Cost history by company</field>
+        <field name="model_id" ref="model_jcs_cost_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="company_rule" model="ir.rule">
+        <field name="name">Cost rule by company</field>
+        <field name="model_id" ref="model_jcs_cost_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="company_alert" model="ir.rule">
+        <field name="name">Cost alert by company</field>
+        <field name="model_id" ref="model_jcs_cost_alert"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="company_decision" model="ir.rule">
+        <field name="name">Cost decision by company</field>
+        <field name="model_id" ref="model_jcs_cost_decision"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="company_compare" model="ir.rule">
+        <field name="name">Comparison by company</field>
+        <field name="model_id" ref="model_jcs_cost_compare"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="company_results" model="ir.rule">
+        <field name="name">Comparison results by company</field>
+        <field name="model_id" ref="model_jcs_cost_result"/>
+        <field name="domain_force">[('wizard_id.company_id','in',company_ids)]</field>
+    </record>
+    <record id="company_review" model="ir.rule">
+        <field name="name">Review by company</field>
+        <field name="model_id" ref="model_jcs_cost_review"/>
+        <field name="domain_force">[('order_id.company_id','in',company_ids)]</field>
+    </record>
+</odoo>

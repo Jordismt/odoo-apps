@@ -1,0 +1,51 @@
+<odoo>
+    <record id="purchase_margin_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.cost.margin</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <setting string="Supplier Cost Guard" company_dependent="1" help="Default target gross margin for sale price simulations">
+                    <field name="jcs_target_margin" class="oe_inline"/> %
+                </setting>
+            </xpath>
+        </field>
+    </record>
+    <record id="compare_form" model="ir.ui.view">
+        <field name="name">jcs.cost.compare.form</field><field name="model">jcs.cost.compare</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button type="object" name="action_compare" string="Compare costs" class="btn-primary"/></header>
+                <sheet>
+                    <group>
+                        <group string="Purchase conditions">
+                            <field name="company_id"/><field name="product_id"/><field name="quantity"/><field name="unit_id"/><field name="date"/>
+                        </group>
+                        <group string="Margin simulation">
+                            <field name="currency_id"/><field name="partner_id"/><field name="sale"/><field name="margin"/>
+                        </group>
+                    </group>
+                    <p>Only positive net prices for the same physical quantity are included. Conversions use the valuation date. The mean is per line. Savings use the selected supplier’s latest comparable price.</p>
+                    <p>Enter a net sale price to see gross margin and its change in percentage points. Purchase history is independent of inventory valuation. No prices are written.</p>
+                    <group invisible="not results"><field name="excluded"/></group>
+                    <field name="results" nolabel="1" readonly="1" invisible="not results">
+                        <list create="0" edit="0" delete="0" decoration-warning="impact &lt; 0">
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="partner_id" width="180px"/><field name="date" widget="date"/><field name="count"/>
+                            <field name="latest"/><field name="average"/><field name="low" optional="hide"/><field name="high" optional="hide"/>
+                            <field name="change" invisible="count &lt; 2"/>
+                            <field name="has_sale" column_invisible="True"/><field name="has_baseline" column_invisible="True"/>
+                            <field name="savings" invisible="not has_baseline"/><field name="gross" invisible="not has_sale"/>
+                            <field name="impact" invisible="not has_sale or count &lt; 2"/><field name="suggested"/>
+                            <button name="action_sources" string="Sources" type="object"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="compare_action" model="ir.actions.act_window">
+        <field name="name">Supplier comparison and margins</field><field name="res_model">jcs.cost.compare</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

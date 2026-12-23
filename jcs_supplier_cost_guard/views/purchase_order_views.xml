@@ -1,0 +1,65 @@
+<odoo>
+    <record id="purchase_order_form_cost_guard" model="ir.ui.view">
+        <field name="name">purchase.order.form.cost.guard</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <div class="d-flex align-items-center gap-3 flex-wrap border-top py-2" groups="purchase.group_purchase_user" invisible="state == 'cancel'">
+                    <strong>Supplier Cost Guard</strong>
+                    <span><label for="jcs_total_extra_cost"/> <field name="jcs_total_extra_cost" class="oe_inline text-danger fw-bold"/></span>
+                    <span><label for="jcs_increased_products"/> <field name="jcs_increased_products" class="oe_inline"/></span>
+                    <button name="action_jcs_recalculate" type="object" string="Recalculate" icon="fa-refresh" class="btn-link"/>
+                    <field name="jcs_requires_review" invisible="1"/>
+                    <field name="jcs_review_state" widget="badge" invisible="not jcs_requires_review and jcs_review_state == 'none'"/>
+                    <button type="object" name="action_jcs_request" string="Request approval" class="btn-primary"
+                            invisible="not jcs_requires_review or jcs_review_state in ('pending','approved')"/>
+                    <button type="action" name="%(review_action)d" string="Review costs" class="btn-primary"
+                            groups="purchase.group_purchase_manager" context="{'default_order_id': id}"
+                            invisible="jcs_review_state != 'pending' or not jcs_requires_review"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="product_uom_id" groups="!uom.group_uom" column_invisible="True" force_save="1"/>
+                <field name="jcs_previous_price" optional="show" invisible="jcs_cost_status not in ['increase','decrease','stable','zero']"/>
+                <field name="jcs_current_price" optional="hide"/>
+                <field name="jcs_difference" optional="hide"/>
+                <field name="jcs_price_change" optional="show" invisible="jcs_cost_status not in ['stable','increase','decrease']"/>
+                <field name="jcs_extra_cost" optional="show"/>
+                <field name="jcs_cost_status" widget="badge" optional="show"
+                       decoration-danger="jcs_cost_status == 'increase'"
+                       decoration-success="jcs_cost_status == 'decrease'"
+                       decoration-warning="jcs_cost_status not in ['increase','decrease','stable','not_applicable']"/>
+                <field name="jcs_previous_order_id" string="Reference" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="after">
+                <field name="product_uom_id" groups="!uom.group_uom" invisible="1" force_save="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="jcs_cost_status"/>
+                <field name="jcs_previous_order_id"/>
+                <field name="jcs_previous_price"/>
+                <field name="jcs_current_price"/>
+                <field name="jcs_difference"/>
+                <field name="jcs_price_change" invisible="jcs_cost_status not in ['stable','increase','decrease']"/>
+                <field name="jcs_extra_cost"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban/field[@name='display_type']" position="after">
+                <field name="currency_id"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban//field[@name='price_unit']/.." position="after">
+                <div class="d-flex gap-2 mt-1" groups="purchase.group_purchase_user">
+                    <field name="jcs_cost_status" widget="badge"/>
+                    <field name="jcs_extra_cost"/>
+                    <field name="jcs_previous_order_id"/>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Cost decisions" name="cost_decisions" groups="purchase.group_purchase_user" invisible="not jcs_decision_ids">
+                    <field name="jcs_decision_ids" readonly="1">
+                        <list><field name="create_date"/><field name="user_id"/><field name="state"/><field name="reason"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

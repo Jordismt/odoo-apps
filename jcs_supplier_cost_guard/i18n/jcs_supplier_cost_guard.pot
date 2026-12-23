@@ -1,0 +1,1402 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* jcs_supplier_cost_guard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 13:02+0000\n"
+"PO-Revision-Date: 2026-12-23 13:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "<strong>Estimated extra cost</strong>"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "<strong>Supplier Cost Guard</strong>"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order_line.py:0
+msgid "A positive product quantity cannot be marked as a down payment."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__active
+msgid "Active"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__activity_id
+msgid "Activity"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "All"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid ""
+"Approval also covers ambiguous references, different or invalid quantities "
+"and missing conversion rates. Email goes only to the reviewer."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_requires_review
+msgid "Approval required"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.review_form
+msgid "Approve"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_decision__state__approved
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order__jcs_review_state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Archived"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Awaiting approval"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_export__kind__csv
+msgid "CSV"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.review_form
+msgid "Cancel"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Cancel and reopen this order to review the new costs."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__category_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__category_id
+msgid "Category"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__change
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__change
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_price_change
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Change (%)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/dashboard.py:0
+msgid "Check the date range."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Clear"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__company_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__company_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__company_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__company_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__company_id
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Company"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__company_currency_id
+msgid "Company Currency"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/dashboard.py:0
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+msgid "Company not enabled."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_result
+msgid "Comparable supplier costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid "Compare costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Compare suppliers"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_compare
+msgid "Compare suppliers and simulate margins"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Confirmation date"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__confirmation_rank
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_confirmation_rank
+msgid "Confirmation sequence"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__date
+msgid "Confirmed on"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__content
+msgid "Content"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.alert_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_alerts
+msgid "Cost alerts"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Cost approval is required for the current purchase conditions."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Cost approval requested"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.report,name:jcs_supplier_cost_guard.print_costs
+#: model:ir.model,name:jcs_supplier_cost_guard.model_report_jcs_supplier_cost_guard_cost_report
+msgid "Cost changes by product and supplier"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.decision_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_decisions
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "Cost decisions"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.server,name:jcs_supplier_cost_guard.export_csv
+msgid "Cost history · CSV"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.server,name:jcs_supplier_cost_guard.export_xlsx
+msgid "Cost history · Excel"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.client,name:jcs_supplier_cost_guard.dashboard_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_dashboard
+msgid "Cost overview"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_review_state
+msgid "Cost review"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Cost review fields are managed by Supplier Cost Guard."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_decision
+msgid "Cost review log"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.rule_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_rules
+msgid "Cost rules"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_cost_status
+msgid "Cost status"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+msgid "Could not load costs. Retry or check your filters."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Create a new RFQ to change the company after review."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Create an RFQ and confirm it through the review workflow."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__create_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__create_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__currency_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__currency_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__currency_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__currency_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__state__current
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Current"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__price
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_current_price
+msgid "Current net"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Date"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid ""
+"Dates apply to confirmations, alert creation and RFQ order dates "
+"respectively. Monetary totals use the selected company’s currency."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Decreases"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_margin_settings
+msgid "Default target gross margin for sale price simulations"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__quantity
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__quantity
+msgid "Different quantity or unit"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_report_jcs_supplier_cost_guard_cost_report__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_company__display_name
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_export
+msgid "Download purchase costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid ""
+"Enter a net sale price to see gross margin and its change in percentage "
+"points. Purchase history is independent of inventory valuation. No prices "
+"are written."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_total_extra_cost
+msgid "Estimated extra cost"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_export__kind__xlsx
+msgid "Excel"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__converted
+msgid "Exchange rate available"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__excluded
+msgid "Excluded lines"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.review_form
+msgid "Explain the cost decision"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/export.py:0
+msgid "Export permission required."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__extra
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__extra
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_extra_cost
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Extra cost"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__company_extra
+msgid "Extra cost in company currency"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "From"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__has_baseline
+msgid "Has Baseline"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__has_sale
+msgid "Has Sale"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__history_ids
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__history_ids
+msgid "History"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_report_jcs_supplier_cost_guard_cost_report__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_company__id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__impact
+msgid "Impact (pp)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__percent
+msgid "Increase above (%)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Increases"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.analysis_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_analysis
+msgid "Increases by variant and supplier"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__notify
+msgid "Internal alert"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/dashboard.py:0
+msgid "Invalid filters."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__invalid
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__invalid
+msgid "Invalid price or quantity"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_decision__state__void
+msgid "Invalidated"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_decision_ids
+msgid "Jcs Decision"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_history_ids
+msgid "Jcs History"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_signature
+msgid "Jcs Signature"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__kind
+msgid "Kind"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Largest increases by extra cost"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__write_uid
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_export__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__write_date
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__latest
+msgid "Last net"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Latest 12 months with purchases. Select a month to inspect its lines."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__source_id
+msgid "Latest purchase"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid ""
+"Leave supplier, variant and category blank for a company rule. Zero disables"
+" a threshold. The total covers the entire matching order."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__line_id
+msgid "Line"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order__jcs_increased_products
+msgid "Lines with increases"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__origin__live
+msgid "Live"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__gross
+msgid "Margin (%)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid "Margin simulation"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.alert_form
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.alert_list
+msgid "Mark reviewed"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__high
+msgid "Maximum"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__average
+msgid "Mean"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__low
+msgid "Minimum"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__rate
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__rate
+msgid "Missing exchange rate"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Month"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Monthly costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+msgid "More than 5,000 purchases. Select an earlier valuation date."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__ambiguous
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__ambiguous
+msgid "Multiple reference lines"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__name
+msgid "Name"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_form
+msgid "Net comparison"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Net price"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid ""
+"Net purchase costs by variant and supplier. Totals include current records "
+"with valid exchange rates only."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__sale
+msgid "Net selling price per unit"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__company_spend
+msgid "Net spend"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid ""
+"No confirmed costs for this selection. Confirm a purchase or reconstruct "
+"existing orders from history."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__no_history
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__no_history
+msgid "No history"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "No increases with a valid currency conversion."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order__jcs_review_state__none
+msgid "No request"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "No supplier totals for this selection."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+msgid "No unambiguous positive prices for this quantity, date and unit."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__not_applicable
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__not_applicable
+msgid "Not applicable"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Notifications"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_alert__state__closed
+msgid "Obsolete"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid ""
+"Only positive net prices for the same physical quantity are included. "
+"Conversions use the valuation date. The mean is per line. Savings use the "
+"selected supplier’s latest comparable price."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/policy.py:0
+msgid "Only purchase managers can close alerts."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/history.py:0
+msgid "Only purchase managers can reconstruct history."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Open alerts"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__order_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__order_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__order_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__order_id
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Order"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__total
+msgid "Order extra cost above"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/history.py:0
+msgid "Orders reconstructed: %s"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__origin
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Origin"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_alert__state__open
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order__jcs_review_state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.pending_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_pending
+msgid "Pending cost approvals"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__savings
+msgid "Potential savings"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__previous
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_previous_price
+msgid "Previous net"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__decrease
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__decrease
+msgid "Price decrease"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__increase
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__increase
+msgid "Price increase"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__template_id
+msgid "Product"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Provide a reason of up to 2,000 characters."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_form
+msgid "Purchase"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/dashboard.py:0
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Purchase access required."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid "Purchase conditions"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Purchase conditions changed or order cancelled"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.history_action
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_history
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_history
+msgid "Purchase cost history"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Purchase lines"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__quantity
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__quantity
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Quantity"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__email
+msgid "Queue email"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__rate_date
+msgid "Rate date"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__reason
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_review__reason
+msgid "Reason"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "Recalculate"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_list
+msgid "Reconstruct 100 orders"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__origin__rebuilt
+msgid "Reconstructed"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_form
+msgid "Record"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__user_id
+msgid "Recorded by"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order_line.py:0
+msgid "Recreate the line on the destination order."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "Reference"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__reference_line_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_previous_line_id
+msgid "Reference line"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__reference_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_previous_order_id
+msgid "Reference order"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.review_form
+msgid "Reject"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_decision__state__rejected
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order__jcs_review_state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "Request approval"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_decision__state__pending
+msgid "Requested"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__approval
+msgid "Require approval"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Reset and retry"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__results
+msgid "Results"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Review"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_order_form_cost_guard
+msgid "Review costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.review_action
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_review
+msgid "Review purchase costs"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/policy.py:0
+msgid "Review purchase costs for %s"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_alert__state__done
+msgid "Reviewed"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__user_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__user_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__rule_id
+msgid "Rule"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Rule name"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__count
+msgid "Samples"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Save economic changes before confirmation."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__partner_id
+msgid "Savings compared with"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__activity
+msgid "Schedule activity"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Scope"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__limit
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__limit
+msgid "Search limit reached"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/policy.py:0
+msgid "Select an active purchase manager with access to the company."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/policy.py:0
+msgid "Select at least one action."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/report/costs.py:0
+msgid "Select between 1 and 1,000 cost records."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/export.py:0
+msgid "Select between 1 and 10,000 rows."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/policy.py:0
+msgid "Set at least one positive threshold. Zero disables a threshold."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__signature
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__signature
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__signature
+msgid "Signature"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__source
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__source
+msgid "Source"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+msgid "Source purchases"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.compare_form
+msgid "Sources"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__stable
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__stable
+msgid "Stable"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_alert__state
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__state
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__state
+msgid "State"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__status
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+msgid "Status"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "Submit the current purchase conditions for review first."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__state__replaced
+msgid "Superseded"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__partner_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__partner_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__partner_id
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Supplier"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.cost_report
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.purchase_margin_settings
+msgid "Supplier Cost Guard"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.actions.server,name:jcs_supplier_cost_guard.cron_backfill_ir_actions_server
+msgid "Supplier Cost Guard · Reconstruct purchases"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+#: model:ir.actions.act_window,name:jcs_supplier_cost_guard.compare_action
+#: model:ir.ui.menu,name:jcs_supplier_cost_guard.menu_compare
+msgid "Supplier comparison and margins"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_alert
+msgid "Supplier cost alert"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Supplier cost comparison"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model,name:jcs_supplier_cost_guard.model_jcs_cost_rule
+msgid "Supplier cost rule"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Suppliers up"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__margin
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_company__jcs_target_margin
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_res_config_settings__jcs_target_margin
+msgid "Target margin (%)"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__suggested
+msgid "Target sale price"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__taxes
+msgid "Taxes at purchase"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "The confirmation date is set at confirmation."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "The current order has already been submitted."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.constraint,message:jcs_supplier_cost_guard.constraint_res_company_target_margin_range
+msgid "The target margin must be at least zero and below 100%."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "This order does not require a cost review."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "This purchase is being edited. Reload and retry."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Through"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_form
+msgid "Traceability"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.rule_form
+msgid "Trigger any threshold"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__unit_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__unit_id
+msgid "Unit"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__difference
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_purchase_order_line__jcs_difference
+msgid "Unit change"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__amount
+msgid "Unit increase above"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/export.py:0
+msgid "Unknown file type."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Updating costs…"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/wizard/compare.py:0
+msgid ""
+"Use a positive quantity, a nonnegative sale price and a margin below 100%."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_decision__user_id
+msgid "User"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__date
+msgid "Valuation date"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.js:0
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_compare__product_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_history__product_id
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_rule__product_id
+#: model_terms:ir.ui.view,arch_db:jcs_supplier_cost_guard.history_search
+msgid "Variant"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "Variants up"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid "View history"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields,field_description:jcs_supplier_cost_guard.field_jcs_cost_result__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-python
+#: code:addons/jcs_supplier_cost_guard/models/purchase_order.py:0
+msgid "You cannot make this cost decision."
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__jcs_cost_history__status__zero
+#: model:ir.model.fields.selection,name:jcs_supplier_cost_guard.selection__purchase_order_line__jcs_cost_status__zero
+msgid "Zero baseline · % undefined"
+msgstr ""
+
+#. module: jcs_supplier_cost_guard
+#. odoo-javascript
+#: code:addons/jcs_supplier_cost_guard/static/src/dashboard.xml:0
+msgid ""
+"lines excluded from monetary totals because no valid conversion is "
+"available."
+msgstr ""

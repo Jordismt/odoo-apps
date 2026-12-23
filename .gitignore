@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.log
+*.dump
+.vscode/
+.DS_Store
+
+# Módulo de aprendizaje
+/gestor_garantias/

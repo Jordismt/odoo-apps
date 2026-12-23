@@ -1,0 +1,87 @@
+<templates xml:space="preserve">
+    <t t-name="jcs_supplier_cost_guard.Overview">
+        <main class="o_jcs_overview o_action h-100 overflow-auto">
+            <t t-set="d" t-value="state.data"/>
+            <div class="jcs_inner">
+                <header class="d-flex align-items-center gap-2 flex-wrap mb-3">
+                    <h1 class="me-auto mb-0">Supplier Cost Guard</h1>
+                    <button class="btn btn-secondary" t-if="d" t-on-click="() => this.open(d.history)">View history</button>
+                    <button class="btn btn-primary" t-if="d" t-on-click="compare">Compare suppliers</button>
+                </header>
+                <div t-if="state.error" role="alert" class="alert alert-warning">
+                    <span t-out="state.error"/> <button class="btn btn-link" t-on-click="reset">Reset and retry</button>
+                </div>
+                <t t-if="d">
+                    <div class="jcs_filters">
+                        <label>Company
+                            <select class="form-select" t-on-change="(ev) => this.change('company_id', +ev.target.value)">
+                                <option t-foreach="d.companies" t-as="c" t-key="c.id" t-att-value="c.id" t-att-selected="c.id === d.company" t-out="c.name"/>
+                            </select>
+                        </label>
+                        <div t-foreach="filters" t-as="f" t-key="f[0]">
+                            <label t-att-for="f[0]" t-out="f[2]"/>
+                            <Many2One id="f[0]" relation="f[1]" string="f[2]" value="state.fields[f[0]] || false"
+                                      domain="() => []" placeholder.translate="All" canCreate="false" canOpen="false" canWrite="false"
+                                      canCreateEdit="false" canQuickCreate="false" update="(v) => this.change(f[0], v)"/>
+                        </div>
+                        <label>From<input type="date" class="form-control" t-att-value="state.fields.start || ''" t-on-change="(ev) => this.change('start', ev.target.value)"/></label>
+                        <label>Through<input type="date" class="form-control" t-att-value="state.fields.end || ''" t-on-change="(ev) => this.change('end', ev.target.value)"/></label>
+                        <button class="btn btn-link" t-on-click="reset">Clear</button>
+                    </div>
+                    <div t-if="state.busy" role="status" class="py-2">Updating costs…</div>
+                    <t t-if="!state.error and !state.busy">
+                        <div class="jcs_summary">
+                            <button t-on-click="() => this.open(d.priced)"><span>Estimated extra cost</span><strong t-out="money(d.total)"/></button>
+                            <button t-on-click="() => this.open(d.increases, 'jcs.cost.history', 'product_id')"><span>Variants up</span><strong t-out="d.products"/></button>
+                            <button t-on-click="() => this.open(d.increases, 'jcs.cost.history', 'partner_id')"><span>Suppliers up</span><strong t-out="d.vendors"/></button>
+                            <button t-on-click="() => this.open(d.alerts, 'jcs.cost.alert')"><span>Open alerts</span><strong t-out="d.open_count"/></button>
+                            <button t-on-click="() => this.open(d.pending, 'purchase.order')"><span>Awaiting approval</span><strong t-out="d.pending_count"/></button>
+                        </div>
+                        <p t-if="d.missing" class="alert alert-warning mt-2"><t t-out="d.missing"/> lines excluded from monetary totals because no valid conversion is available.</p>
+                        <div class="jcs_body">
+                            <section>
+                                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                                    <h2 class="me-auto mb-0">Monthly costs</h2>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm" t-att-class="state.metric === 'extra' ? 'btn-primary' : 'btn-secondary'" t-on-click="() => state.metric = 'extra'">Extra cost</button>
+                                        <button class="btn btn-sm" t-att-class="state.metric === 'spend' ? 'btn-primary' : 'btn-secondary'" t-on-click="() => state.metric = 'spend'">Net spend</button>
+                                    </div>
+                                </div>
+                                <p t-if="!d.trend.length">No confirmed costs for this selection. Confirm a purchase or reconstruct existing orders from history.</p>
+                                <button t-foreach="d.trend" t-as="m" t-key="m.label" class="jcs_row jcs_plot" t-on-click="() => this.open(m.domain)">
+                                    <span t-out="m.label"/>
+                                    <span class="jcs_track"><span t-att-style="'width:' + width(m[state.metric], d.trend, state.metric)"/></span>
+                                    <b t-out="money(m[state.metric])"/>
+                                </button>
+                                <small t-if="d.trend.length">Latest 12 months with purchases. Select a month to inspect its lines.</small>
+                            </section>
+                            <section>
+                                <h2>Largest increases by extra cost</h2>
+                                <p t-if="!d.ranking.length">No increases with a valid currency conversion.</p>
+                                <button t-foreach="d.ranking" t-as="r" t-key="r.id" class="jcs_row jcs_rank" t-on-click="() => this.open(r.domain)">
+                                    <span t-out="r.name"/><b t-out="money(r.extra)"/>
+                                </button>
+                            </section>
+                        </div>
+                        <section class="jcs_suppliers">
+                            <h2>Supplier cost comparison</h2>
+                            <p t-if="!d.suppliers.length">No supplier totals for this selection.</p>
+                            <div t-else="" class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead><tr><th>Supplier</th><th>Purchase lines</th><th>Net spend</th><th>Extra cost</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="d.suppliers" t-as="r" t-key="r.id">
+                                            <td><button class="btn btn-link p-0 text-start" t-on-click="() => this.open(r.domain)" t-out="r.name"/></td>
+                                            <td t-out="r.count"/><td t-out="money(r.spend)"/><td class="fw-bold" t-out="money(r.extra)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <small>Dates apply to confirmations, alert creation and RFQ order dates respectively. Monetary totals use the selected company’s currency.</small>
+                        </section>
+                    </t>
+                </t>
+            </div>
+        </main>
+    </t>
+</templates>

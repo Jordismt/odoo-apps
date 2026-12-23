@@ -1,0 +1,75 @@
+<odoo>
+    <record id="rule_list" model="ir.ui.view">
+        <field name="name">jcs.cost.rule.list</field>
+        <field name="model">jcs.cost.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="company_id"/><field name="partner_id"/><field name="category_id"/>
+                <field name="product_id"/><field name="percent"/><field name="amount"/><field name="total"/>
+                <field name="approval"/><field name="user_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="rule_form" model="ir.ui.view">
+        <field name="name">jcs.cost.rule.form</field>
+        <field name="model">jcs.cost.rule</field>
+        <field name="arch" type="xml">
+            <form><sheet>
+                <field name="active" invisible="1"/>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                <h1><field name="name" placeholder="Rule name"/></h1>
+                <group>
+                    <group string="Scope"><field name="company_id"/><field name="partner_id"/><field name="product_id"/><field name="category_id"/></group>
+                    <group string="Trigger any threshold"><field name="currency_id"/><field name="percent"/><field name="amount"/><field name="total"/></group>
+                </group>
+                <p>Leave supplier, variant and category blank for a company rule. Zero disables a threshold. The total covers the entire matching order.</p>
+                <group>
+                    <group string="Review"><field name="user_id"/><field name="approval"/></group>
+                    <group string="Notifications"><field name="notify"/><field name="activity"/><field name="email"/></group>
+                </group>
+                <p>Approval also covers ambiguous references, different or invalid quantities and missing conversion rates. Email goes only to the reviewer.</p>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="rule_action" model="ir.actions.act_window">
+        <field name="name">Cost rules</field><field name="res_model">jcs.cost.rule</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="alert_list" model="ir.ui.view">
+        <field name="name">jcs.cost.alert.list</field>
+        <field name="model">jcs.cost.alert</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/><field name="company_id"/><field name="order_id"/><field name="rule_id"/>
+                <field name="extra"/><field name="user_id"/><field name="state" widget="badge" decoration-warning="state == 'open'"/>
+                <button string="Mark reviewed" name="action_reviewed" type="object" groups="purchase.group_purchase_manager" invisible="state != 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="alert_form" model="ir.ui.view">
+        <field name="name">jcs.cost.alert.form</field><field name="model">jcs.cost.alert</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0"><header>
+                <button string="Mark reviewed" name="action_reviewed" type="object" groups="purchase.group_purchase_manager" invisible="state != 'open'"/>
+            </header><sheet><group><field name="company_id"/><field name="order_id"/><field name="rule_id"/>
+                <field name="currency_id"/><field name="extra"/><field name="user_id"/><field name="state"/><field name="create_date"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="alert_action" model="ir.actions.act_window">
+        <field name="name">Cost alerts</field><field name="res_model">jcs.cost.alert</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="decision_list" model="ir.ui.view">
+        <field name="name">jcs.cost.decision.list</field><field name="model">jcs.cost.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="company_id"/><field name="source"/><field name="order_id"/>
+                <field name="create_date"/><field name="user_id"/><field name="state"/><field name="reason"/></list>
+        </field>
+    </record>
+    <record id="decision_action" model="ir.actions.act_window">
+        <field name="name">Cost decisions</field><field name="res_model">jcs.cost.decision</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="pending_action" model="ir.actions.act_window">
+        <field name="name">Pending cost approvals</field><field name="res_model">purchase.order</field>
+        <field name="domain">[('jcs_review_state','=','pending'),('state','in',['draft','sent','to approve'])]</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
