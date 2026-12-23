@@ -1,31 +1,73 @@
 # Supplier Cost Guard
 
-An Odoo 19 Purchase extension by Jordi Casanova. See the extra cost of a quotation while editing it, inspect the reference order and review exceptions before confirming. The history, supplier comparison, margin calculator and reporting use local Odoo data.
+**Control de costes de proveedor integrado en Compras de Odoo 19.** Desarrollado por Jordi Casanova para que el comprador pueda ver cuánto ha subido una referencia, comprobar el pedido que justifica la comparación y pedir una revisión antes de confirmar.
 
-## Installation and upgrades
+Odoo 19 Community · Python y ORM de Odoo · Owl · QWeb · Interfaz en español e inglés
 
-1. Back up the target database and filestore before deployment. Test the upgrade in staging. Keep the directory name `jcs_supplier_cost_guard` in an existing addons path.
-2. Install Odoo 19 Community with its standard Python requirements, including XlsxWriter. The official image used for validation includes it. PDF generation needs the usual Odoo wkhtmltopdf setup and an HTTP address reachable from the Odoo worker.
-3. Restart the Odoo workers with the new Python code. In developer mode update the Apps list. Remove the Apps filter, search for **Supplier Cost Guard**, then install. For an existing installation use **Upgrade** in a maintenance window. Keep all workers on the same release and refresh browser assets.
-4. Assign Purchase User or Purchase Administrator to internal users. Open **Purchase → Supplier Cost Guard**. Load Spanish in Odoo and select it in user preferences for the translated interface.
-5. Confirm a reference purchase in staging. Create a second RFQ for the same company, supplier, variant and quantity. Change the price and leave the cell. Check the reference, variation and total before saving. Test an approval policy with a buyer and a manager before enabling it in production.
+## Demostración
 
-On Odoo.sh, use the normal custom-addon delivery process and verify dependencies, report routing, outgoing mail and the staging build before promotion. No external API or activation key is needed. This is a Python add-on for an installation that accepts server code.
+Las capturas se tomaron en Odoo 19 Community con datos de prueba.
 
-## First use
+### 1. Detectar la subida en la solicitud
 
-No policies, approval requirements, email delivery or scheduled backfill are enabled at installation. The live comparison reads earlier confirmed purchases immediately. For historical analytics, a manager can use **Purchase cost history → Reconstruct 100 orders** repeatedly or enable the scheduled action described in the manual. New confirmations populate history automatically.
+En la captura, una solicitud de presupuesto (RFQ) de **120 unidades** pasa de un precio neto de **21,50 a 23,50 USD por unidad**. Al salir de la celda, Odoo muestra **+9,30 %** y un **sobrecoste estimado de 240 USD** antes de guardar. La línea enlaza al pedido confirmado **P00149** para comprobar la referencia.
 
-- [Configuration and buyer manual](docs/USER_GUIDE.md)
-- [Guía de configuración y uso en español](docs/GUIA_ES.md)
-- [Architecture, test commands and maintenance](docs/TECHNICAL.md)
-- [Release validation](docs/VALIDATION.md)
-- [FAQ and support](docs/SUPPORT.md)
-- [Release notes](CHANGELOG.md)
-- [License](LICENSE)
+![Solicitud sin guardar que muestra el precio anterior, una subida del 9,30 %, 240 USD de sobrecoste y el pedido P00149](static/description/rfq.png)
 
-## Compatibility
+### 2. Revisar la compra antes de confirmarla
 
-Validated on Odoo 19 Community, PostgreSQL 15 and the official Odoo Docker image. Depends on Purchase. Enterprise and Odoo.sh have not been tested. Odoo Online does not support installing this Python add-on. Verify custom record rules, currencies, tax customizations and third-party purchase workflows in staging.
+Un responsable puede configurar umbrales por porcentaje, importe unitario o sobrecoste total, con filtros por empresa, proveedor, variante o categoría. Una regla puede generar un aviso, asignar una actividad o exigir aprobación. El responsable registra su decisión y el motivo. El servidor comprueba la aprobación al confirmar y la reevalúa si cambian las condiciones de la compra. [Ver una solicitud pendiente de revisión en móvil](static/description/rfq-mobile.png).
 
-The module is distributed under OPL-1. Screenshots were captured from Odoo using test purchases. They illustrate the workflow and do not represent customer results.
+### 3. Pasar del resumen al pedido original
+
+El panel reúne sobrecoste mensual, gasto neto, alertas y aprobaciones pendientes. Permite filtrar por empresa, fechas, proveedor, variante y categoría. Los indicadores, barras y clasificaciones abren los registros que explican cada cifra.
+
+![Panel en español con el sobrecoste por mes, las variantes con mayores subidas y el desglose por proveedor](static/description/overview-es.png)
+
+### 4. Comparar proveedores y simular el margen
+
+Para una misma variante y cantidad física, el asistente muestra el último coste comparable de cada proveedor, su media y los pedidos de origen. Con un precio de venta neto se puede simular el margen bruto y calcular el precio de venta necesario para alcanzar un margen objetivo.
+
+![Asistente que compara dos proveedores para 120 unidades y muestra el ahorro potencial, el margen y el precio para alcanzar el objetivo](static/description/compare.png)
+
+<details>
+<summary>Más capturas del historial, la tabla dinámica y el panel móvil</summary>
+
+**Historial de costes.** Conserva las versiones vigentes, sustituidas y canceladas. Desde los registros seleccionados se puede exportar a Excel o CSV e imprimir un PDF.
+
+![Historial con el pedido de origen, los precios netos, la variación y el sobrecoste de cada línea](static/description/history.png)
+
+**Tabla dinámica.** Agrupa el sobrecoste y el gasto neto de las líneas con subidas por variante y proveedor.
+
+![Tabla dinámica con variantes en filas y proveedores en columnas](static/description/pivot.png)
+
+**Panel en móvil.** Los filtros y los indicadores se adaptan a una pantalla de 390 px.
+
+<img src="static/description/mobile.png" alt="Panel de costes en móvil con filtros, indicadores y gráfico mensual" width="300">
+
+</details>
+
+## Implementación en Odoo
+
+- **Modelos y cálculo.** Se amplían `purchase.order` y `purchase.order.line` con campos calculados que funcionan también en borradores sin guardar. La referencia se busca para la misma empresa, proveedor, variante y cantidad física. El cálculo aplica descuentos de línea, excluye impuestos y convierte unidades compatibles y divisas con el tipo de cambio aplicable. La pantalla indica cuándo faltan datos comparables. [Ver el cálculo en las líneas de compra](models/purchase_order_line.py).
+- **Aprobación y permisos.** La validación se integra en la confirmación y en los cambios de estado del pedido. Los grupos de Compras controlan quién configura y aprueba, y las reglas de registro limitan los datos a las empresas habilitadas. [Ver el flujo de compra](models/purchase_order.py) · [Ver las reglas multiempresa](security/rules.xml).
+- **Interfaz e informes.** El panel es una acción cliente Owl que consulta el ORM y abre vistas nativas de Odoo. El historial conserva cambios y admite reconstrucción por lotes de pedidos previos. Los informes usan QWeb para PDF y XlsxWriter para Excel. [Ver el panel](static/src/dashboard.js) · [Ver el historial](models/history.py) · [Ver el informe QWeb](report/costs.xml).
+- **Pruebas.** La validación de la versión `19.0.2.0.0` registró 22 pruebas superadas tanto en instalación limpia como en actualización. La suite cubre borradores, descuentos, divisas, aprobaciones y acceso multiempresa, entre otros casos. También se verificaron las descargas y el flujo en navegador de escritorio y móvil. [Ver la suite](tests/test_guard.py) · [Ver los resultados de validación](docs/VALIDATION.md).
+
+## Instalar y probar
+
+Requiere **Odoo 19**, el módulo estándar **Compras** (`purchase`) y **XlsxWriter** en el entorno Python de Odoo. La generación de PDF usa wkhtmltopdf a través del motor de informes de Odoo. La versión se validó en Odoo 19 Community con PostgreSQL 15 en Docker. Enterprise y Odoo.sh quedan pendientes de validación. La instalación requiere un entorno que admita addons Python personalizados.
+
+1. Añade la carpeta `jcs_supplier_cost_guard` a una ruta de `addons_path` y reinicia Odoo.
+2. Activa el modo desarrollador, actualiza la lista de aplicaciones y quita el filtro **Aplicaciones**. Busca **Supplier Cost Guard** e instálalo.
+3. En una base de pruebas y con un usuario de Compras, confirma un pedido de 120 unidades a 21,50 por unidad, sin descuentos ni impuestos incluidos en el precio. Crea una segunda solicitud con la misma empresa, proveedor, variante, cantidad y moneda. Escribe 23,50 en el precio unitario y sal de la celda para ver el sobrecoste de 240 en la moneda del pedido.
+4. Abre **Compra → Supplier Cost Guard** para explorar el resumen. Las nuevas confirmaciones alimentan el historial. Para cargar pedidos anteriores, un responsable puede usar **Reconstruir 100 pedidos**. Las reglas de aprobación y el correo se activan al configurarlos.
+
+Para actualizar una instalación, haz una copia de la base y del filestore, prueba en un entorno de ensayo y actualiza el módulo desde Aplicaciones. [Consultar la guía de instalación y uso](docs/GUIA_ES.md).
+
+## Documentación y licencia
+
+- [Guía de configuración y uso en español](docs/GUIA_ES.md) · [English user guide](docs/USER_GUIDE.md)
+- [Arquitectura, límites y comandos de pruebas](docs/TECHNICAL.md)
+- [Soporte y preguntas frecuentes](docs/SUPPORT.md) · [Historial de versiones](CHANGELOG.md)
+- [Licencia Odoo Proprietary License (OPL-1)](LICENSE)
